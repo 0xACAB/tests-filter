@@ -460,6 +460,14 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
                     )}
                 </div>
             </div>
+            {typeof event.comment === 'string' && event.comment.trim() && (
+                <details className="mt-3 border-t border-slate-200 pt-2 text-sm">
+                    <summary className="cursor-pointer font-medium text-slate-600 hover:text-slate-800">
+                        Комментарий
+                    </summary>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-slate-700">{event.comment}</p>
+                </details>
+            )}
         </div>
     );
 }

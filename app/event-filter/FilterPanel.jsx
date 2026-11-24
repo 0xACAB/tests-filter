@@ -79,7 +79,7 @@ export default function FilterPanel({
                 <div className="text-sm font-medium text-gray-700 mb-3">Параметры фильтрации</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <ParameterInput id="min-sample-size" label="Мин. размер выборки" value={minSampleSize} onChange={setMinSampleSize} />
-                    <ParameterInput id="top-versions-limit" label="Лимит версий" value={topVersionsLimit} onChange={setTopVersionsLimit} />
+                    <ParameterInput id="top-versions-limit" label="Количество версий в топе" value={topVersionsLimit} onChange={setTopVersionsLimit} />
                     <ParameterInput id="min-version-threshold" label="Мин. порог версии" value={minVersionThreshold} onChange={setMinVersionThreshold} decimal />
                 </div>
             </div>
