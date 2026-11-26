@@ -18,7 +18,8 @@
     "failureLabel": "Другой результат",
     "sourceLabels": {
         "winline": "Первый",
-        "fonbet": "Второй"
+        "fonbet": "Второй",
+        "1xbet": "Третий"
     },
     "filterLabel": "Фильтр по версии:",
     "teamFilterLabel": "Для теста:",

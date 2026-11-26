@@ -104,11 +104,6 @@ export async function fetchFilteredEvents(props) {
         .aggregate([
             {
                 $match: {
-                    //eventId: 'MH3FeAUP',
-                    flashScoreCoefficients: {
-                        $exists: true,
-                        $ne: null
-                    },
                     [versionFieldPath]: {
                         $exists: true,
                         $ne: null,
