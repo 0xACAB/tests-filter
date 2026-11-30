@@ -26,5 +26,6 @@
     "allTeamsLabel": "Любой тест",
     "homeTeamLabel": "Тест A",
     "awayTeamLabel": "Тест B",
-    "result": "Показатели"
+    "result": "Показатели",
+    "coefficientKept": "Версия не изменялась"
 }

@@ -47,18 +47,18 @@ function PeriodChart({ scheme, cardProfile }) {
             lastTwoDigits >= 11 && lastTwoDigits <= 14
                 ? 'баллов'
                 : lastDigit === 1
-                  ? 'балл'
-                  : lastDigit >= 2 && lastDigit <= 4
-                    ? 'балла'
-                    : 'баллов';
+                    ? 'балл'
+                    : lastDigit >= 2 && lastDigit <= 4
+                        ? 'балла'
+                        : 'баллов';
         return `${absoluteValue} ${unit}`;
     };
     const leadDescription = (delta) =>
         delta > 0
             ? `${cardProfile.homeLabel} впереди на ${formatPoints(delta)}`
             : delta < 0
-              ? `${cardProfile.awayLabel} впереди на ${formatPoints(delta)}`
-              : 'равный счёт';
+                ? `${cardProfile.awayLabel} впереди на ${formatPoints(delta)}`
+                : 'равный счёт';
     const description = points
         .map(
             (point) =>
@@ -267,16 +267,24 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
         <div className={`p-4 border shadow-sm hover:shadow-md transition-shadow ${getCardColor()}`}>
             <div className="flex justify-between items-start mb-3">
                 <div>
-                    <div className="text-sm text-slate-600 font-mono">
+                    <div className="text-sm text-slate-600 font-mono flex items-center gap-2">
                         {cardProfile.eventPrefix}
                         {event.eventId}
+                        {event.coefficientKept && (
+                            <span
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-medium border border-emerald-500 shadow-sm"
+                                title="Коэффициент не изменялся"
+                            >
+                                ✓ <span>{cardProfile.coefficientKept}</span>
+                            </span>
+                        )}
                     </div>
                     <div className={`text-lg font-medium mt-1 ${getOutcomeColor(event.winner)}`}>
                         {event.winner === 'home'
                             ? cardProfile.winnerHome
                             : event.winner === 'away'
-                              ? cardProfile.winnerAway
-                              : cardProfile.winnerUnknown}
+                                ? cardProfile.winnerAway
+                                : cardProfile.winnerUnknown}
                     </div>
                 </div>
             </div>
@@ -297,18 +305,17 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
                                 versionValue !== null &&
                                 selectedVersion !== null &&
                                 (Number(versionValue) || 0).toFixed(2) ===
-                                    (Number(selectedVersion) || 0).toFixed(2);
+                                (Number(selectedVersion) || 0).toFixed(2);
 
                             return (
                                 <div
                                     key={index}
-                                    className={`flex-1 p-2 rounded-lg text-center ${
-                                        isSelected
-                                            ? 'bg-amber-100 border-2 border-amber-400'
-                                            : isVariantA
-                                              ? 'bg-indigo-100 border border-indigo-200'
-                                              : 'bg-teal-100 border border-teal-200'
-                                    }`}
+                                    className={`flex-1 p-2 rounded-lg text-center ${isSelected
+                                        ? 'bg-amber-100 border-2 border-amber-400'
+                                        : isVariantA
+                                            ? 'bg-indigo-100 border border-indigo-200'
+                                            : 'bg-teal-100 border border-teal-200'
+                                        }`}
                                 >
                                     <div className="flex justify-between items-center mb-1">
                                         <div className="text-xs text-slate-600">
@@ -317,9 +324,8 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
                                         {isWinner && <span className="text-xs text-emerald-700 font-medium">✓</span>}
                                     </div>
                                     <div
-                                        className={`text-lg font-bold ${
-                                            isSelected ? 'text-amber-800' : 'text-slate-800'
-                                        }`}
+                                        className={`text-lg font-bold ${isSelected ? 'text-amber-800' : 'text-slate-800'
+                                            }`}
                                     >
                                         {(Number(versionValue) || 0).toFixed(2)}
                                     </div>
@@ -357,15 +363,14 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
                                                     versionValue !== null &&
                                                     selectedVersion !== null &&
                                                     (Number(versionValue) || 0).toFixed(2) ===
-                                                        (Number(selectedVersion) || 0).toFixed(2);
+                                                    (Number(selectedVersion) || 0).toFixed(2);
                                                 return (
                                                     <div
                                                         key={index}
-                                                        className={`flex-1 p-1 rounded text-center text-sm ${
-                                                            isSelected
-                                                                ? 'bg-amber-100 border border-amber-400'
-                                                                : 'bg-white/70 border border-slate-300'
-                                                        }`}
+                                                        className={`flex-1 p-1 rounded text-center text-sm ${isSelected
+                                                            ? 'bg-amber-100 border border-amber-400'
+                                                            : 'bg-white/70 border border-slate-300'
+                                                            }`}
                                                         title={`${isVariantA ? cardProfile.homeLabel : cardProfile.awayLabel}: ${(
                                                             Number(versionValue) || 0
                                                         ).toFixed(2)}`}
@@ -381,9 +386,8 @@ function EventCard({ event, selectedVersion, cardProfile, getOutcomeColor }) {
                                                             )}
                                                         </div>
                                                         <div
-                                                            className={`font-medium ${
-                                                                isSelected ? 'text-amber-800' : 'text-slate-700'
-                                                            }`}
+                                                            className={`font-medium ${isSelected ? 'text-amber-800' : 'text-slate-700'
+                                                                }`}
                                                         >
                                                             {(Number(versionValue) || 0).toFixed(2)}
                                                         </div>
